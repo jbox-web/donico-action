@@ -23,17 +23,3 @@ target "bookworm-1-0-build" {
   output    = [{ type = "docker" }]
   tags      = ["example/1.0/bookworm:${BUILD_DATE}"]
 }
-
-target "bookworm-1-0-push" {
-  dockerfile = "Dockerfile"
-  args = {
-    BUILD_DATE = "${BUILD_DATE}"
-    DISTRO_NAME = "bookworm"
-    EXAMPLE_VERSION = "1.0"
-  }
-  platforms = ["linux/amd64", "linux/arm64"]
-  output    = [{ type = "registry" }]
-  tags      = [
-    "registry.invalid/donico-action/example:1.0-bookworm",
-  ]
-}
